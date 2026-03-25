@@ -2,6 +2,8 @@ package Venda_Ingresso.ui;
 
 import Venda_Ingresso.entities.Ingresso;
 import Venda_Ingresso.enums.SetorEnum;
+import Venda_Ingresso.exceptions.QuantidadeInvalidaException;
+import Venda_Ingresso.exceptions.SetorEsgotadoException;
 import Venda_Ingresso.services.GerenciadorIngresso;
 
 import java.time.LocalDateTime;
@@ -114,12 +116,15 @@ public class JanelaCadastroIngresso extends JDialog {
         // data e hora
         ingresso.setDataHora(LocalDateTime.now());
 
-        if (gerenciador.comprarIngresso(ingresso)) {
-            limpar();
-            JOptionPane.showMessageDialog(null, "Ingresso comprado com sucesso!");
-        } else {
-            limpar();
-            JOptionPane.showMessageDialog(null, "Ingressos esgotados! Por favor, selecione outro setor.");
+        try {
+            if (gerenciador.comprarIngresso(ingresso)) {
+                limpar();
+                JOptionPane.showMessageDialog(null, "Ingresso comprado com sucesso!");
+            }
+        } catch (QuantidadeInvalidaException e) {
+            JOptionPane.showMessageDialog(null, e.getMessage());
+        } catch (SetorEsgotadoException e) {
+            JOptionPane.showMessageDialog(null, e.getMessage());
         }
 
     }

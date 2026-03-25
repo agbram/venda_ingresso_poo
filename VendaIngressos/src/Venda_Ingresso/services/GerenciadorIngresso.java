@@ -2,6 +2,9 @@ package Venda_Ingresso.services;
 
 import Venda_Ingresso.entities.Ingresso;
 import Venda_Ingresso.enums.SetorEnum;
+import Venda_Ingresso.exceptions.QuantidadeInvalidaException;
+import Venda_Ingresso.exceptions.SetorEsgotadoException;
+
 import java.util.ArrayList;
 
 /**
@@ -17,7 +20,7 @@ public class GerenciadorIngresso {
         ingressos = new ArrayList<>();
     }
 
-    public boolean comprarIngresso(Ingresso ingresso) {
+    public boolean comprarIngresso(Ingresso ingresso) throws QuantidadeInvalidaException, SetorEsgotadoException {
 
         if (ingresso != null) {
 
@@ -37,8 +40,12 @@ public class GerenciadorIngresso {
             }
 
             // 🔹 VALIDA limite
+            if (ingresso.getQuantidade() <= 0) {
+                throw new QuantidadeInvalidaException("Quantidade deve ser maior que zero!");
+            }
+
             if (totalVendido + ingresso.getQuantidade() > limite) {
-                return false;
+                throw new SetorEsgotadoException("Ingressos esgotados para este setor!");
             }
 
             // 🔹 CONTINUA fluxo normal
