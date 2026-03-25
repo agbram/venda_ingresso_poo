@@ -1,5 +1,6 @@
-package Venda_Ingresso;
+package Venda_Ingresso.services;
 
+import Venda_Ingresso.entities.Ingresso;
 import Venda_Ingresso.enums.SetorEnum;
 import java.util.ArrayList;
 

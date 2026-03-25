@@ -3,7 +3,10 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package Venda_Ingresso;
+package Venda_Ingresso.ui;
+
+import Venda_Ingresso.entities.Ingresso;
+import Venda_Ingresso.services.GerenciadorIngresso;
 
 import java.util.ArrayList;
 import javax.swing.JButton;

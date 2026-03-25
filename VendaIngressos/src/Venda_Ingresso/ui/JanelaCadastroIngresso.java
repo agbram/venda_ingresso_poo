@@ -1,6 +1,8 @@
-package Venda_Ingresso;
+package Venda_Ingresso.ui;
 
+import Venda_Ingresso.entities.Ingresso;
 import Venda_Ingresso.enums.SetorEnum;
+import Venda_Ingresso.services.GerenciadorIngresso;
 
 import java.time.LocalDateTime;
 import javax.swing.JButton;
@@ -10,7 +12,6 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
-import static javax.swing.WindowConstants.DISPOSE_ON_CLOSE;
 
 /**
  *
