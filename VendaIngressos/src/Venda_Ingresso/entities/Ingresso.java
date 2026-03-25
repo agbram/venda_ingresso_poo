@@ -5,6 +5,7 @@
  */
 package Venda_Ingresso.entities;
 
+import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
@@ -12,7 +13,7 @@ import java.time.format.DateTimeFormatter;
  *
  * @author Junior
  */
-public class Ingresso {
+public class Ingresso implements Serializable {
     
     private int codigo;
     private String nome;
