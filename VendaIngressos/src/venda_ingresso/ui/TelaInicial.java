@@ -52,10 +52,7 @@ public class TelaInicial extends JDialog {
         });       
         
         btnGerarRelatorio.addActionListener((e) -> {           
-           setVisible(false);
            JanelaGrafica janelaGrafica = new JanelaGrafica();
-           
-           janelaGrafica.setVisible(true); 
            janelaGrafica.imprimirRelatorio(gerenciador.getIngressos());
         });
         
