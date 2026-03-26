@@ -21,10 +21,10 @@ public class Principal {
         gerenciador.getIngressos().addAll(ingressos);
 
         // 🔹 cria threads
-        Thread t1 = new Thread(new CompradorRunnable("João", SetorEnum.AMARELO, 2, gerenciador));
-        Thread t2 = new Thread(new CompradorRunnable("Maria", SetorEnum.AZUL, 3, gerenciador));
-        Thread t3 = new Thread(new CompradorRunnable("Carlos", SetorEnum.VERDE, 1, gerenciador));
-        Thread t4 = new Thread(new CompradorRunnable("Ana", SetorEnum.BRANCO, 4, gerenciador));
+        Thread t1 = new Thread(new CompradorRunnable("João", SetorEnum.AMARELO, 2, gerenciador), "Thread-Joao");
+        Thread t2 = new Thread(new CompradorRunnable("Maria", SetorEnum.AZUL, 3, gerenciador), "Thread-Maria");
+        Thread t3 = new Thread(new CompradorRunnable("Carlos", SetorEnum.VERDE, 1, gerenciador), "Thread-Carlos");
+        Thread t4 = new Thread(new CompradorRunnable("Ana", SetorEnum.BRANCO, 4, gerenciador), "Thread-Ana");
 
         // 🔹 thread daemon (auto save)
         Thread autoSave = new Thread(() -> {

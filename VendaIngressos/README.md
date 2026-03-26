@@ -103,31 +103,45 @@ Principal.java
 
 ---
 
-## 🌿 Controle de Versão
+## 🧠 Conceitos Aplicados
 
-O projeto foi desenvolvido utilizando Git com organização por branches:
+### Serialização
+A serialização permite converter objetos Java em bytes para serem gravados em arquivo. No projeto, a classe `Ingresso` implementa `Serializable`, e a classe `GerenciadorArquivo` utiliza `ObjectOutputStream` para salvar e `ObjectInputStream` para carregar os dados do arquivo `ingressos.ser`.
 
-* `feature/enums`
-* `feature/pacotes`
-* `feature/excecoes`
-* `feature/serializacao`
-* `feature/threads`
+O campo `threadOrigem` é marcado como `transient`, o que significa que ele **não é serializado**. Ao desserializar, seu valor será `null`.
 
-Os commits seguem o padrão **Conventional Commits**, com mensagens descritivas e separação por requisito.
+### Multithreading
+O sistema simula compras simultâneas utilizando `Thread` e `Runnable`. A classe `CompradorRunnable` implementa `Runnable` e define a tarefa de compra. As threads são criadas com nomes descritivos:
+
+```java
+Thread t1 = new Thread(new CompradorRunnable("João", SetorEnum.AMARELO, 2, gerenciador), "Thread-Joao");
+t1.start();
+t1.join(); // aguarda finalização
+```
+
+O método `comprarIngresso()` em `GerenciadorIngresso` é `synchronized`, garantindo que apenas uma thread por vez acesse a lista de ingressos, evitando race conditions.
+
+Uma thread daemon realiza salvamento automático a cada 500ms e é encerrada com `interrupt()` após o `join()` de todos os compradores.
+
+---
+
+## 🌿 Branches
+
+| Branch | O que foi implementado |
+|---|---|
+| `main` | Código inicial e merges de todas as features |
+| `feature/enums` | SetorEnum + refatoração dos if-else de preço (E01 a E03) |
+| `feature/pacotes` | Reorganização dos arquivos nos pacotes corretos |
+| `feature/excecoes` | Exceções customizadas e correção de bugs |
+| `feature/serializacao` | GerenciadorArquivo, serialização e exportação .txt |
+| `feature/threads` | CompradorRunnable, synchronized e thread daemon (M01 a M07) |
 
 ---
 
 ## 👨‍💻 Autor
 
 * Nome: Gustavo Braga
+* Turma: TSI - 3º Semestre
 * Disciplina: Programação Orientada a Objetos
-
----
-
-## 📌 Observações
-
-* O projeto segue boas práticas de organização de código
-* Todas as funcionalidades foram implementadas conforme os requisitos da atividade
-* O sistema foi estruturado para facilitar manutenção e escalabilidade futura
 
 ---

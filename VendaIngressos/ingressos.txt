@@ -1,0 +1,20 @@
+Nome: Maria
+Setor: AZUL
+Quantidade: 3
+Valor Total: 0.0
+----------------------
+Nome: João
+Setor: AMARELO
+Quantidade: 2
+Valor Total: 0.0
+----------------------
+Nome: Carlos
+Setor: VERDE
+Quantidade: 1
+Valor Total: 0.0
+----------------------
+Nome: Ana
+Setor: BRANCO
+Quantidade: 4
+Valor Total: 0.0
+----------------------

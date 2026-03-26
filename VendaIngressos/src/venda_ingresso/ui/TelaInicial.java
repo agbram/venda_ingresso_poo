@@ -29,6 +29,7 @@ public class TelaInicial extends JDialog {
    
     
     public TelaInicial() {    
+        this.ingressos = new ArrayList<>();
         criarComponentesTela();  
     }
     

@@ -1,0 +1,11 @@
+C:\Users\Gustavo\Documents\cursos\IFSP - TSI\3ø semestre\DESENVOLVIMENTO ORIENTADO A OBJETOS\venda-ingressos-master\VendaIngressos\src\venda_ingresso\entities\Ingresso.java
+C:\Users\Gustavo\Documents\cursos\IFSP - TSI\3ø semestre\DESENVOLVIMENTO ORIENTADO A OBJETOS\venda-ingressos-master\VendaIngressos\src\venda_ingresso\enums\SetorEnum.java
+C:\Users\Gustavo\Documents\cursos\IFSP - TSI\3ø semestre\DESENVOLVIMENTO ORIENTADO A OBJETOS\venda-ingressos-master\VendaIngressos\src\venda_ingresso\exceptions\QuantidadeInvalidaException.java
+C:\Users\Gustavo\Documents\cursos\IFSP - TSI\3ø semestre\DESENVOLVIMENTO ORIENTADO A OBJETOS\venda-ingressos-master\VendaIngressos\src\venda_ingresso\exceptions\SetorEsgotadoException.java
+C:\Users\Gustavo\Documents\cursos\IFSP - TSI\3ø semestre\DESENVOLVIMENTO ORIENTADO A OBJETOS\venda-ingressos-master\VendaIngressos\src\venda_ingresso\main\Principal.java
+C:\Users\Gustavo\Documents\cursos\IFSP - TSI\3ø semestre\DESENVOLVIMENTO ORIENTADO A OBJETOS\venda-ingressos-master\VendaIngressos\src\venda_ingresso\services\CompradorRunnable.java
+C:\Users\Gustavo\Documents\cursos\IFSP - TSI\3ø semestre\DESENVOLVIMENTO ORIENTADO A OBJETOS\venda-ingressos-master\VendaIngressos\src\venda_ingresso\services\GerenciadorArquivo.java
+C:\Users\Gustavo\Documents\cursos\IFSP - TSI\3ø semestre\DESENVOLVIMENTO ORIENTADO A OBJETOS\venda-ingressos-master\VendaIngressos\src\venda_ingresso\services\GerenciadorIngresso.java
+C:\Users\Gustavo\Documents\cursos\IFSP - TSI\3ø semestre\DESENVOLVIMENTO ORIENTADO A OBJETOS\venda-ingressos-master\VendaIngressos\src\venda_ingresso\ui\JanelaCadastroIngresso.java
+C:\Users\Gustavo\Documents\cursos\IFSP - TSI\3ø semestre\DESENVOLVIMENTO ORIENTADO A OBJETOS\venda-ingressos-master\VendaIngressos\src\venda_ingresso\ui\JanelaGrafica.java
+C:\Users\Gustavo\Documents\cursos\IFSP - TSI\3ø semestre\DESENVOLVIMENTO ORIENTADO A OBJETOS\venda-ingressos-master\VendaIngressos\src\venda_ingresso\ui\TelaInicial.java

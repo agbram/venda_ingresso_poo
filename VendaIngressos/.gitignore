@@ -2,4 +2,5 @@
 *.ser
 /build/
 /dist/
-nbproject/private/out/
+nbproject/private/
+out/
