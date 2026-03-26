@@ -14,7 +14,7 @@ import java.time.format.DateTimeFormatter;
  * @author Junior
  */
 public class Ingresso implements Serializable {
-    private String threadOrigem;
+    private transient String threadOrigem;
     private int codigo;
     private String nome;
     private String setor;

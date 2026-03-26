@@ -58,6 +58,9 @@ public class Principal {
 
         // 🔹 mostra thread origem
         for (Ingresso i : gerenciador.getIngressos()) {
+            // A threadOrigem fica null após a desserialização porque o atributo 
+            // foi marcado com a palavra reservada 'transient' na classe Ingresso,
+            // o que impede que seu valor seja salvo no arquivo.
             System.out.println("Thread origem: " + i.getThreadOrigem());
         }
 
