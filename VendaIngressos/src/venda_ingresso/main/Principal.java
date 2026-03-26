@@ -26,6 +26,20 @@ public class Principal {
         Thread t3 = new Thread(new CompradorRunnable("Carlos", SetorEnum.VERDE, 1, gerenciador));
         Thread t4 = new Thread(new CompradorRunnable("Ana", SetorEnum.BRANCO, 4, gerenciador));
 
+        // 🔹 thread daemon (auto save)
+        Thread autoSave = new Thread(() -> {
+            while (true) {
+                try {
+                    Thread.sleep(500);
+                    GerenciadorArquivo.salvar(gerenciador.getIngressos());
+                } catch (InterruptedException e) {
+                    break;
+                }
+            }
+        });
+        autoSave.setDaemon(true);
+        autoSave.start();
+
         t1.start();
         t2.start();
         t3.start();
@@ -41,20 +55,10 @@ public class Principal {
             e.printStackTrace();
         }
 
-        // 🔹 thread daemon (auto save)
-        Thread autoSave = new Thread(() -> {
-            while (true) {
-                try {
-                    Thread.sleep(500);
-                    GerenciadorArquivo.salvar(gerenciador.getIngressos());
-                } catch (InterruptedException e) {
-                    break;
-                }
-            }
-        });
+        // 🔹 encerra daemon corretamente (Requisito M06)
+        autoSave.interrupt();
 
-        autoSave.setDaemon(true);
-        autoSave.start();
+
 
         // 🔹 mostra thread origem
         for (Ingresso i : gerenciador.getIngressos()) {
@@ -70,8 +74,5 @@ public class Principal {
         // 🔹 salva final
         GerenciadorArquivo.salvar(gerenciador.getIngressos());
         GerenciadorArquivo.exportarTxt(gerenciador.getIngressos());
-
-        // 🔹 encerra daemon corretamente
-        autoSave.interrupt();
     }
 }
