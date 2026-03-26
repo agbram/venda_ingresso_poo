@@ -1,36 +1,74 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package Venda_Ingresso.main;
 
 import Venda_Ingresso.entities.Ingresso;
+import Venda_Ingresso.enums.SetorEnum;
+import Venda_Ingresso.services.CompradorRunnable;
 import Venda_Ingresso.services.GerenciadorArquivo;
+import Venda_Ingresso.services.GerenciadorIngresso;
 import Venda_Ingresso.ui.TelaInicial;
 
 import java.util.ArrayList;
 
-/**
- *
- * @author Junior
- */
 public class Principal {
 
-
-    /**
-     * @param args the command line arguments
-     */
     public static void main(String[] args) {
 
+        // 🔹 carrega dados
         ArrayList<Ingresso> ingressos = GerenciadorArquivo.carregar();
 
-        TelaInicial telaInicial = new TelaInicial();
+        // 🔹 inicializa gerenciador com dados carregados
+        GerenciadorIngresso gerenciador = new GerenciadorIngresso();
+        gerenciador.getIngressos().addAll(ingressos);
 
-        GerenciadorArquivo.salvar(ingressos);
-        GerenciadorArquivo.exportarTxt(ingressos);
+        // 🔹 cria threads
+        Thread t1 = new Thread(new CompradorRunnable("João", SetorEnum.AMARELO, 2, gerenciador));
+        Thread t2 = new Thread(new CompradorRunnable("Maria", SetorEnum.AZUL, 3, gerenciador));
+        Thread t3 = new Thread(new CompradorRunnable("Carlos", SetorEnum.VERDE, 1, gerenciador));
+        Thread t4 = new Thread(new CompradorRunnable("Ana", SetorEnum.BRANCO, 4, gerenciador));
+
+        t1.start();
+        t2.start();
+        t3.start();
+        t4.start();
+
+        // 🔹 espera threads terminarem
+        try {
+            t1.join();
+            t2.join();
+            t3.join();
+            t4.join();
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+
+        // 🔹 thread daemon (auto save)
+        Thread autoSave = new Thread(() -> {
+            while (true) {
+                try {
+                    Thread.sleep(500);
+                    GerenciadorArquivo.salvar(gerenciador.getIngressos());
+                } catch (InterruptedException e) {
+                    break;
+                }
+            }
+        });
+
+        autoSave.setDaemon(true);
+        autoSave.start();
+
+        // 🔹 mostra thread origem
+        for (Ingresso i : gerenciador.getIngressos()) {
+            System.out.println("Thread origem: " + i.getThreadOrigem());
+        }
+
+        // 🔹 inicia interface
+        new TelaInicial();
+
+        // 🔹 salva final
+        GerenciadorArquivo.salvar(gerenciador.getIngressos());
+        GerenciadorArquivo.exportarTxt(gerenciador.getIngressos());
+
+        // 🔹 encerra daemon corretamente
+        autoSave.interrupt();
     }
-
-
-    
 }
