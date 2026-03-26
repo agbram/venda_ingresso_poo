@@ -4,6 +4,7 @@ import venda_ingresso.entities.Ingresso;
 import venda_ingresso.enums.SetorEnum;
 import venda_ingresso.exceptions.QuantidadeInvalidaException;
 import venda_ingresso.exceptions.SetorEsgotadoException;
+import venda_ingresso.services.GerenciadorArquivo;
 import venda_ingresso.services.GerenciadorIngresso;
 
 import java.time.LocalDateTime;
@@ -35,9 +36,10 @@ public class JanelaCadastroIngresso extends JDialog {
     private String[] tiposTorcedor = {"Inteira", "Meia"};
     private JComboBox<String> cbxTipoTorcedor;
 
-    GerenciadorIngresso gerenciador = new GerenciadorIngresso();
+    private GerenciadorIngresso gerenciador;
 
-    public JanelaCadastroIngresso() {
+    public JanelaCadastroIngresso(GerenciadorIngresso gerenciador) {
+        this.gerenciador = gerenciador;
         criarComponentesInsercao();
     }
 
@@ -57,7 +59,7 @@ public class JanelaCadastroIngresso extends JDialog {
 
         btnVoltarTelaInicial.addActionListener((e) -> {
             setVisible(false);
-            new TelaInicial(this, true, gerenciador.getIngressos());
+            new TelaInicial(this, true, gerenciador);
         });
 
         lblNome = new JLabel("Nome:");
@@ -118,6 +120,8 @@ public class JanelaCadastroIngresso extends JDialog {
 
         try {
             if (gerenciador.comprarIngresso(ingresso)) {
+                // salva no arquivo após cada compra para persistir os dados
+                GerenciadorArquivo.salvar(gerenciador.getIngressos());
                 limpar();
                 JOptionPane.showMessageDialog(null, "Ingresso comprado com sucesso!");
             }

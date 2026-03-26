@@ -5,10 +5,10 @@
  */
 package venda_ingresso.ui;
 
-import venda_ingresso.entities.Ingresso;
+
 import venda_ingresso.services.GerenciadorIngresso;
 
-import java.util.ArrayList;
+
 import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JPanel;
@@ -22,20 +22,23 @@ public class TelaInicial extends JDialog {
     private JPanel painelFundo;
     private JButton btnComprar;
     private JButton btnGerarRelatorio;
-    
-    ArrayList<Ingresso> ingressos;
      
-    GerenciadorIngresso gerenciador = new GerenciadorIngresso();
+    private GerenciadorIngresso gerenciador;
    
     
     public TelaInicial() {    
-        this.ingressos = new ArrayList<>();
+        this.gerenciador = new GerenciadorIngresso();
         criarComponentesTela();  
     }
+
+    public TelaInicial(GerenciadorIngresso gerenciador) {
+        this.gerenciador = gerenciador;
+        criarComponentesTela();
+    }
     
-    public TelaInicial(JanelaCadastroIngresso cadastro, boolean isModal, ArrayList<Ingresso> ingressos) {
+    public TelaInicial(JanelaCadastroIngresso cadastro, boolean isModal, GerenciadorIngresso gerenciador) {
         super(cadastro, isModal);       
-        this.ingressos = ingressos;
+        this.gerenciador = gerenciador;
         criarComponentesTela();
     } 
     
@@ -44,7 +47,7 @@ public class TelaInicial extends JDialog {
         btnGerarRelatorio = new JButton("Gerar Relatório");
         
         btnComprar.addActionListener((e) -> {           
-           JanelaCadastroIngresso janelaCadastroIngresso = new JanelaCadastroIngresso();
+           JanelaCadastroIngresso janelaCadastroIngresso = new JanelaCadastroIngresso(gerenciador);
            janelaCadastroIngresso.setVisible(true); 
         });       
         
@@ -53,7 +56,7 @@ public class TelaInicial extends JDialog {
            JanelaGrafica janelaGrafica = new JanelaGrafica();
            
            janelaGrafica.setVisible(true); 
-           janelaGrafica.imprimirRelatorio(ingressos);
+           janelaGrafica.imprimirRelatorio(gerenciador.getIngressos());
         });
         
         painelFundo = new JPanel();

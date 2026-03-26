@@ -68,8 +68,8 @@ public class Principal {
             System.out.println("Thread origem: " + i.getThreadOrigem());
         }
 
-        // 🔹 inicia interface
-        new TelaInicial();
+        // 🔹 inicia interface com o gerenciador compartilhado
+        new TelaInicial(gerenciador);
 
         // 🔹 salva final
         GerenciadorArquivo.salvar(gerenciador.getIngressos());
