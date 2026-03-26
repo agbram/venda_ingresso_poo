@@ -60,7 +60,7 @@ public class GerenciadorIngresso {
         }
     }
 
-    public ArrayList<Ingresso> getIngressos() {
+    public synchronized ArrayList<Ingresso> getIngressos() {
         return ingressos;
     }
 }
