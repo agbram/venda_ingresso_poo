@@ -20,7 +20,7 @@ public class GerenciadorIngresso {
         ingressos = new ArrayList<>();
     }
 
-    public boolean comprarIngresso(Ingresso ingresso) throws QuantidadeInvalidaException, SetorEsgotadoException {
+    public synchronized boolean comprarIngresso(Ingresso ingresso) throws QuantidadeInvalidaException, SetorEsgotadoException {
 
         if (ingresso != null) {
 
@@ -48,8 +48,10 @@ public class GerenciadorIngresso {
                 throw new SetorEsgotadoException("Ingressos esgotados para este setor!");
             }
 
+
             // 🔹 CONTINUA fluxo normal
             ingresso.setCodigo(++prox);
+            ingresso.setThreadOrigem(Thread.currentThread().getName());
             ingressos.add(ingresso);
             return true;
 

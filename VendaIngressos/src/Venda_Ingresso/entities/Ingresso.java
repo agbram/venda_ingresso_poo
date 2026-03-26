@@ -14,7 +14,7 @@ import java.time.format.DateTimeFormatter;
  * @author Junior
  */
 public class Ingresso implements Serializable {
-    
+    private String threadOrigem;
     private int codigo;
     private String nome;
     private String setor;
@@ -24,6 +24,14 @@ public class Ingresso implements Serializable {
     private String dataHora;
 
     public Ingresso() {
+    }
+
+    public String getThreadOrigem() {
+        return threadOrigem;
+    }
+
+    public void setThreadOrigem(String threadOrigem) {
+        this.threadOrigem = threadOrigem;
     }
 
     public int getCodigo() {
@@ -89,7 +97,7 @@ public class Ingresso implements Serializable {
         
         this.dataHora = dataFormatada + ' ' + horaFormatada;
     }
-    
+
 
     @Override
     public int hashCode() {
