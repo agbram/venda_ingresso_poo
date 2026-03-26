@@ -1,10 +1,10 @@
-package Venda_Ingresso.ui;
+package venda_ingresso.ui;
 
-import Venda_Ingresso.entities.Ingresso;
-import Venda_Ingresso.enums.SetorEnum;
-import Venda_Ingresso.exceptions.QuantidadeInvalidaException;
-import Venda_Ingresso.exceptions.SetorEsgotadoException;
-import Venda_Ingresso.services.GerenciadorIngresso;
+import venda_ingresso.entities.Ingresso;
+import venda_ingresso.enums.SetorEnum;
+import venda_ingresso.exceptions.QuantidadeInvalidaException;
+import venda_ingresso.exceptions.SetorEsgotadoException;
+import venda_ingresso.services.GerenciadorIngresso;
 
 import java.time.LocalDateTime;
 import javax.swing.JButton;

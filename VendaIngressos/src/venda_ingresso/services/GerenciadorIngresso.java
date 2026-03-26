@@ -1,9 +1,9 @@
-package Venda_Ingresso.services;
+package venda_ingresso.services;
 
-import Venda_Ingresso.entities.Ingresso;
-import Venda_Ingresso.enums.SetorEnum;
-import Venda_Ingresso.exceptions.QuantidadeInvalidaException;
-import Venda_Ingresso.exceptions.SetorEsgotadoException;
+import venda_ingresso.entities.Ingresso;
+import venda_ingresso.enums.SetorEnum;
+import venda_ingresso.exceptions.QuantidadeInvalidaException;
+import venda_ingresso.exceptions.SetorEsgotadoException;
 
 import java.util.ArrayList;
 

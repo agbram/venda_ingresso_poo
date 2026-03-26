@@ -1,11 +1,11 @@
-package Venda_Ingresso.main;
+package venda_ingresso.main;
 
-import Venda_Ingresso.entities.Ingresso;
-import Venda_Ingresso.enums.SetorEnum;
-import Venda_Ingresso.services.CompradorRunnable;
-import Venda_Ingresso.services.GerenciadorArquivo;
-import Venda_Ingresso.services.GerenciadorIngresso;
-import Venda_Ingresso.ui.TelaInicial;
+import venda_ingresso.entities.Ingresso;
+import venda_ingresso.enums.SetorEnum;
+import venda_ingresso.services.CompradorRunnable;
+import venda_ingresso.services.GerenciadorArquivo;
+import venda_ingresso.services.GerenciadorIngresso;
+import venda_ingresso.ui.TelaInicial;
 
 import java.util.ArrayList;
 
